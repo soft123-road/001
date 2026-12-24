@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museum.mapper.ExhibitionReservationMapper">
+
+    <!-- 分页获取所有预约记录（包含用户和展览信息） -->
+    <select id="selectAllReservations" resultType="com.museum.entity.ExhibitionReservation">
+        SELECT 
+            er.*,
+            e.title as exhibitionTitle,
+            e.image as exhibitionImage,
+            e.location as exhibitionLocation,
+            u.username,
+            u.email
+        FROM exhibition_reservations er
+        INNER JOIN exhibitions e ON er.exhibition_id = e.id
+        LEFT JOIN users u ON er.user_id = u.id
+        <where>
+            <if test="status != null and status != ''">
+                AND er.status = #{status}
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND er.reservation_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND er.reservation_date &lt;= #{endDate}
+            </if>
+        </where>
+        ORDER BY er.created_at DESC
+    </select>
+
+</mapper> 

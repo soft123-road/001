@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.museum.mapper.ExhibitionMapper">
+
+    <!-- 分页查询展览列表 -->
+    <select id="selectExhibitionPage" resultType="com.museum.entity.Exhibition">
+        SELECT * FROM exhibitions
+        <where>
+            <if test="isActive != null">
+                AND is_active = #{isActive}
+            </if>
+        </where>
+        ORDER BY start_date DESC
+    </select>
+
+    <!-- 搜索展览 -->
+    <select id="searchExhibitions" resultType="com.museum.entity.Exhibition">
+        SELECT * FROM exhibitions
+        WHERE title LIKE CONCAT('%', #{keyword}, '%') 
+        OR subtitle LIKE CONCAT('%', #{keyword}, '%')
+        OR description LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY start_date DESC
+    </select>
+
+</mapper> 
